@@ -16,6 +16,10 @@ GameObject:
   - component: {fileID: 3670759983283941685}
   - component: {fileID: 7692159497694797533}
   - component: {fileID: 6344041802053331556}
+  - component: {fileID: 6632992857358603344}
+  - component: {fileID: 4001349484644792988}
+  - component: {fileID: 5347718281754068723}
+  - component: {fileID: 1471689239526166683}
   m_Layer: 0
   m_Name: Plastic-Bottle
   m_TagString: Untagged
@@ -161,7 +165,7 @@ MonoBehaviour:
   correctDestination: {fileID: 0}
   previewActivationDistance: 1.25
   placementTolerance: 0.3
-  destinationScale: {x: 1, y: 1, z: 1}
+  destinationScale: {x: 0.12, y: 0.2, z: 0.12}
 --- !u!114 &7692159497694797533
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -307,3 +311,94 @@ MonoBehaviour:
   item: {fileID: 0}
   targetRenderers: []
   misplacedColor: {r: 1, g: 0.035, b: 0.025, a: 1}
+--- !u!114 &6632992857358603344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 774122928206281781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b556167ca9e0a824da17c0b857b5c11e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VRCleanupSim.PlacementSnapper
+  item: {fileID: 3670759983283941685}
+  grabInteractable: {fileID: 7692159497694797533}
+  body: {fileID: 1440117046618385129}
+  snapDuration: 0.35
+  validateOrientation: 0
+  maxOrientationErrorDegrees: 25
+  onPlacedSuccessfully:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4001349484644792988}
+        m_TargetAssemblyTypeName: VRCleanupSim.PlacementFeedback, Assembly-CSharp
+        m_MethodName: ShowSuccess
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &4001349484644792988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 774122928206281781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a64c8c74182676649a6393298ad57ce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VRCleanupSim.PlacementFeedback
+  targetRenderers:
+  - {fileID: 5814295736487128118}
+  idleColor: {r: 0.11999995, g: 0.54999995, b: 0.9, a: 1}
+  successColor: {r: 0.2, g: 0.95, b: 0.32, a: 1}
+  errorColor: {r: 0.9, g: 0.12, b: 0.1, a: 1}
+  feedbackDuration: 1.25
+--- !u!114 &5347718281754068723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 774122928206281781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bb497f39d75123409f9ae1e82dc121b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VRCleanupSim.SpatialGuidance
+  item: {fileID: 3670759983283941685}
+  grabInteractable: {fileID: 7692159497694797533}
+  widgetRoot: {fileID: 0}
+  arrow: {fileID: 0}
+  distanceLabel: {fileID: 0}
+  destinationLabel: {fileID: 0}
+  playerCamera: {fileID: 0}
+--- !u!114 &1471689239526166683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 774122928206281781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 931cbe62e8d6d7445bbaa84fe746fc53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VRCleanupSim.GhostPlacementPreview
+  item: {fileID: 3670759983283941685}
+  previewObject: {fileID: 0}
+  playerCamera: {fileID: 0}
+  grabInteractable: {fileID: 7692159497694797533}
+  snapper: {fileID: 6632992857358603344}
+  validGhostMaterial: {fileID: 2100000, guid: 8fe23b926c925124fb6a8a320f1fda48, type: 2}
+  invalidGhostMaterial: {fileID: 2100000, guid: 1196c950fa8843f4b93d0c4036b605a7, type: 2}
+  validGhostColor: {r: 0.035196304, g: 1, b: 0, a: 0.3}
+  invalidGhostColor: {r: 0.98, g: 0.035, b: 0.02, a: 0.58}
